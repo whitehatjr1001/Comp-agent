@@ -1,0 +1,19 @@
+services:
+  agent-api:
+    container_name: comp-agent
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    networks:
+      - comp-agent-network
+
+volumes:
+  data:
+
+networks:
+  comp-agent-network:
+    name: comp-agent-network
